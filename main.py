@@ -4,9 +4,13 @@ from fastapi.responses import HTMLResponse
 
 app = FastAPI()
 
+system_history = []
+
 SYSTEM_STATE = {"cpu_usage" : 0.0, 
                 "ram_usage" : 0.0,
                 "status" : "OFFLINE"}
+
+current_status = "ONLINE"
 
 class TelemetryData(BaseModel):
     cpu: float
@@ -14,12 +18,28 @@ class TelemetryData(BaseModel):
 
 @app.get("/")
 def root():
-    return SYSTEM_STATE
+    return {"current_status" : current_status,
+            "history" : system_history}
 
 @app.post("/telemetry")
 def receive_telemetry(data: TelemetryData):
+    if data.cpu > 80:
+        status = "WARNING"
+    else:
+        status = "ONLINE"
+
+    global current_status
+    current_status = status
+
+    snapshot = {"cpu" : data.cpu, "ram" : data.ram, "status" : status}
+    system_history.append(snapshot)
+    if len(system_history) > 10:
+        system_history.pop(0)
+    
     SYSTEM_STATE["cpu_usage"] = data.cpu
     SYSTEM_STATE["ram_usage"] = data.ram
+    SYSTEM_STATE["status"] = status
+
     return {"result" : "succes"}
 
 @app.get("/dashboard", response_class = HTMLResponse)
