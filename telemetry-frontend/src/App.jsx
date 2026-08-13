@@ -1,14 +1,24 @@
 import {useState, useEffect} from 'react'
 
+function fetchTelemetry(setData) {
+  fetch("http://127.0.0.1:8000/")
+  .then((res) => res.json())
+  .then((json) => setData(json))
+  .catch((err) => console.error("Error connecting to FastAPI:", err))
+}
+
 function App() {
 
   const [data, setData] = useState({ current_status: 'OFFLINE', history: [] })
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/")
-    .then((res) => res.json())
-    .then((json) => setData(json))
-    .catch((err) => console.error("Error connecting to FastAPI:", err))
+    fetchTelemetry(setData) //initial load
+
+    const intervalID = setInterval(() => {
+      fetchTelemetry(setData)
+    }, 2000)
+
+    return () => clearInterval(intervalID)
   }, [])
 
   return (
