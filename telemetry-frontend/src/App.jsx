@@ -1,8 +1,15 @@
-import {useState} from 'react'
+import {useState, useEffect} from 'react'
 
 function App() {
 
   const [data, setData] = useState({ current_status: 'OFFLINE', history: [] })
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/")
+    .then((res) => res.json())
+    .then((json) => setData(json))
+    .catch((err) => console.error("Error connecting to FastAPI:", err))
+  }, [])
 
   return (
     <div>
