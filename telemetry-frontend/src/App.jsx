@@ -36,6 +36,21 @@ function App() {
 
       <h3>Live Hardware Telemetry</h3>
 
+      {/* Time Direction Label */}
+      <div style={{ 
+        display: 'flex', 
+        justifyContent: 'space-between', 
+        paddingLeft: '60px',  
+        paddingRight: '1rem', 
+        color: '#64748b', 
+        fontSize: '0.85rem', 
+        marginBottom: '0.5rem', 
+        fontWeight: 'bold' 
+        }}>
+          <span>← Older History</span>
+          <span style={{ color: '#64748b' }}>Live Data →</span>
+      </div>
+
       {/* Chart Container */}
       <div style={{ width: '100%', height: 300, backgroundColor: '#1e293b', padding: '1rem', borderRadius: '8px' }}>
         <ResponsiveContainer width="100%" height="100%">
