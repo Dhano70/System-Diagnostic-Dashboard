@@ -1,22 +1,27 @@
 import {useState, useEffect} from 'react'
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from 'recharts'
 
-function fetchTelemetry(setData) {
-  fetch("http://127.0.0.1:8000/")
-  .then((res) => res.json())
-  .then((json) => setData(json))
-  .catch((err) => console.error("Error connecting to FastAPI:", err))
+const API_BASE_URL = "http://127.0.0.1:8000"
+
+async function fetchTelemetry(setTelemetry) {
+  try {
+    const response = await fetch(`${API_BASE_URL}/`)
+    const data = await response.json()
+    setTelemetry(data)
+  } catch (err) {
+    console.error("Error connecting to Telemetry API:", err)
+  }
 }
 
 function App() {
 
-  const [data, setData] = useState({ current_status: 'OFFLINE', history: [] })
+  const [data, setTelemetry] = useState({ current_status: 'OFFLINE', history: [] })
 
   useEffect(() => {
-    fetchTelemetry(setData) //initial load
+    fetchTelemetry(setTelemetry) //initial load
 
     const intervalID = setInterval(() => {
-      fetchTelemetry(setData)
+      fetchTelemetry(setTelemetry)
     }, 2000)
 
     return () => clearInterval(intervalID)
