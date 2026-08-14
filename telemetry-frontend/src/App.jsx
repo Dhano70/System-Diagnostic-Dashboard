@@ -25,7 +25,9 @@ function App() {
   return (
     <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto', fontFamily: 'sans-serif' }}>
       <h1>Server Telemetry Dashboard</h1>
-      <h2>Status: {data.current_status}</h2>
+      <h2>
+        Status: {data.current_status}
+      </h2>
 
       <h3>Live Hardware Telemetry</h3>
 
