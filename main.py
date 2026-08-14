@@ -51,38 +51,5 @@ def root():
 
 @app.post("/telemetry")
 def receive_telemetry(data: TelemetryData):
-    if data.cpu > 80:
-        status = "WARNING"
-    else:
-        status = "ONLINE"
-
-    global current_status
-    current_status = status
-
-    snapshot = {"cpu" : data.cpu, "ram" : data.ram, "status" : status}
-    system_history.append(snapshot)
-    if len(system_history) > 10:
-        system_history.pop(0)
-    
-    SYSTEM_STATE["cpu_usage"] = data.cpu
-    SYSTEM_STATE["ram_usage"] = data.ram
-    SYSTEM_STATE["status"] = status
-
+    telemetry_manager.add_snapshot(data.cpu, data.ram)
     return {"result" : "succes"}
-
-@app.get("/dashboard", response_class = HTMLResponse)
-def visuals():
-    return f"""
-    <html>
-        <head>
-            <title>My Dashboard</title>
-            <meta http-equiv="refresh" content="2">
-        </head>
-        <body style="background-color: black; color: green; font-family: sans-serif;">
-            <h1>Server Telemetry</h1>
-            <h2>CPU Usage: {SYSTEM_STATE["cpu_usage"]}%</h2>
-            <h2>RAM Usage: {SYSTEM_STATE["ram_usage"]}%</h2>
-        </body>
-    </html>
-    """
-
