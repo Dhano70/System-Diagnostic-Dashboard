@@ -6,8 +6,8 @@ const API_BASE_URL = "http://127.0.0.1:8000"
 async function fetchTelemetry(setTelemetry) {
   try {
     const response = await fetch(`${API_BASE_URL}/`)
-    const data = await response.json()
-    setTelemetry(data)
+    const telemetry = await response.json()
+    setTelemetry(telemetry)
   } catch (err) {
     console.error("Error connecting to Telemetry API:", err)
   }
@@ -15,7 +15,7 @@ async function fetchTelemetry(setTelemetry) {
 
 function App() {
 
-  const [data, setTelemetry] = useState({ current_status: 'OFFLINE', history: [] })
+  const [telemetry, setTelemetry] = useState({ current_status: 'OFFLINE', history: [] })
 
   useEffect(() => {
     fetchTelemetry(setTelemetry) //initial load
@@ -30,10 +30,7 @@ function App() {
   return (
     <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto', fontFamily: 'sans-serif' }}>
       <h1>Server Telemetry Dashboard</h1>
-      <h2>
-        Status: {data.current_status}
-      </h2>
-
+      <h2>Status: {telemetry.current_status}</h2>
       <h3>Live Hardware Telemetry</h3>
 
       {/* Time Direction Label */}
@@ -54,7 +51,7 @@ function App() {
       {/* Chart Container */}
       <div style={{ width: '100%', height: 300, backgroundColor: '#1e293b', padding: '1rem', borderRadius: '8px' }}>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data.history}>
+          <LineChart data={telemetry.history}>
             <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
             <XAxis hide />
             <YAxis domain={[0, 100]} stroke="#94a3b8" unit="%" />
