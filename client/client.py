@@ -2,7 +2,7 @@ import requests
 import psutil
 import time
 
-SERVER_URL = "http://127.0.0.1:8000/telemetry"
+SERVER_URL = "http://backend:8000/telemetry"
 
 def get_metrics():
     return {
