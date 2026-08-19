@@ -14,9 +14,9 @@ def send_telemetry():
     payload = get_metrics()
     try:
         r = requests.post(SERVER_URL, json=payload)
-        print("Server Response:", r.json())
+        print("Server Response:", r.json(), flush=True)
     except requests.ConnectionError:
-        print("Error: Could not connect to the server. Is main.py running?")
+        print("Error: Could not connect to the server. Is main.py running?", flush=True)
 
 if __name__ == "__main__":
     while True:
