@@ -8,3 +8,10 @@ services:
     build: ./client
     depends_on:
       - backend
+    
+  frontend:
+    build: ./telemetry-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
