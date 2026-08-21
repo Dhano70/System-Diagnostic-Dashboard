@@ -96,4 +96,5 @@ python client/client.py
 **Real-Time Data Polling:** The React frontend fetches live metrics every 2 seconds.  
 **Hardware Monitoring:** Tracks live CPU and RAM percentages via system utilities.  
 **Interactive Visualization:** Renders dynamic historical trend lines using Recharts.   
-**Automated Threshold Alerting:** Automatically triggers an immediate visual warning   on the web app whenever CPU usage exceeds the 80% threshold.
+**Automated Threshold Alerting:** Automatically triggers an immediate visual warning  
+on the web app whenever CPU usage exceeds the 80% threshold.
