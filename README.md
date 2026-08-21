@@ -44,7 +44,7 @@ sd_dashboard/
 
 The core server infrastructure (backend & frontend) is containerized via Docker for reliable deployment. To measure native bare-metal hardware accurately across macOS, Windows, and Linux without hypervisor/virtualization limits, the client.py collector runs directly on the host OS and streams telemetry to http://localhost:8000.
 
-## Getting Started and Installation
+## Installation & Usage
 
 ### Prerequisites
 * Option A (Recommended): Docker Desktop and Python 3 installed.
