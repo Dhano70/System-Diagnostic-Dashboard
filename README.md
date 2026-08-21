@@ -8,6 +8,7 @@ This application tracks live hardware performance metrics (CPU and RAM usage) an
 
 ## Tech Stack
 
+* **Infrastructure & Containerization:** Docker, Docker Compose
 * **Backend:** FastAPI, Uvicorn, Pydantic, psutil
 * **Telemetry Collector:** Python (requests)
 * **Frontend:** React, Vite, Recharts, HTML5, CSS3
