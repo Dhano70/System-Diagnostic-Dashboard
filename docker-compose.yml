@@ -3,14 +3,9 @@ services:
     build: ./backend
     ports:
       - "8000:8000"
-
-  client:
-    build: ./client
-    depends_on:
-      - backend
     
   frontend:
-    build: ./telemetry-frontend
+    build: ./frontend
     ports:
       - "5173:5173"
     depends_on:
