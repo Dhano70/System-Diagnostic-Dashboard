@@ -5,6 +5,7 @@
 A real-time server telemetry monitoring dashboard built with FastAPI, Python, and React. 
 
 This application tracks live hardware performance metrics (CPU and RAM usage) and displays them via an interactive web interface.
+The status on the web app indicates the state(OFFLINE, ONLINE, WARNING) of the system.
 
 ---
 
