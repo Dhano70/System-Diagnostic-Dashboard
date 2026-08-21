@@ -17,48 +17,76 @@ This application tracks live hardware performance metrics (CPU and RAM usage) an
 ## Project Architecture
 
 ```text
-System-Diagnostic-Dashboard/
-│
-├── main.py              # FastAPI backend API server
-├── client.py            # Hardware telemetry collector script
-├── requirements.txt     # Python backend dependencies
-├── .gitignore           # Git ignore configurations
-└── telemetry-frontend/  # React Vite frontend application
+sd_dashboard/
+├── backend/
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   ├── main.py
+│   └── requirements.txt
+├── client/
+│   ├── client.py
+│   └── requirements.txt
+├── frontend/
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+├── docker-compose.yml
+├── .gitignore
+└── README.md
 ```
 
----
+### Architecture Note on Host Telemetry:
+
+The core server infrastructure (backend & frontend) is containerized via Docker for reliable deployment. To measure native bare-metal hardware accurately across macOS, Windows, and Linux without hypervisor/virtualization limits, the client.py collector runs directly on the host OS and streams telemetry to http://localhost:8000.
 
 ## Getting Started and Installation
 
-To run this project locally, ensure you have Python and Node.js installed on your machine. You will need to open three separate terminal windows to run the backend, the collector, and the frontend simultaneously.
+### Prerequisites
+* Option A (Recommended): Docker Desktop and Python 3 installed.
+* Option B (Without Docker): Python 3 and Node.js installed.
 
-### 1. Start the Backend API (main.py)
-Install the required Python dependencies and start the FastAPI server:
+### Option A: With Docker
 
-```  
-pip install -r requirements.txt  
-uvicorn main:app --reload  
+#### 1. Start the Infrastructure:
 ```
-
-The API will be running at http://127.0.0.1:8000
-
-### 2. Start the Telemetry Collector (client.py)
-In a second terminal, run the Python client script to begin pushing live CPU and RAM metrics to the backend API:
-
+docker compose up --build
 ```
-python client.py
-```
+* Frontend Dashboard: http://localhost:5173
+* Backend API: http://localhost:8000
 
-### 3. Start the Frontend Dashboard (telemetry-frontend)
-In a third terminal, navigate to the frontend directory, install the JavaScript dependencies, and launch the development server:
+#### 2. Run the Host Telemetry Collector:
+In a second terminal window, start the telemetry agent to collect native host metrics:
 
 ```
-cd telemetry-frontend
-npm install
-npm run dev
+pip install -r client/requirements.txt
+python client/client.py
 ```
 
-Open your browser and navigate to the local development URL provided by Vite (usually http://localhost:5173) to view your live dashboard.
+### Option B: Without Docker (Manual Setup)
+
+Run the backend, frontend, and client in three separate terminals:
+
+#### 1. Backend:
+```
+pip install -r backend/requirements.txt
+uvicorn backend.main:app --reload
+```
+
+#### 2. Frontend:
+```
+cd frontend && npm install && npm run dev
+```
+
+#### 3. Telemetry Collector:
+```
+pip install -r client/requirements.txt
+python client/client.py
+```
+
+* Frontend Dashboard: http://localhost:5173  
+* Backend API: http://localhost:8000
 
 ## Features
 
