@@ -1,4 +1,5 @@
 # System Diagnostic Dashboard
+![CI](https://github.com/Dhano70/System-Diagnostic-Dashboard/actions/workflows/ci.yml/badge.svg)
 
 ![System Diagnostic Dashboard Demo](./demo.gif)
 
